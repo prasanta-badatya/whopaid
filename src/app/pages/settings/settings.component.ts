@@ -164,7 +164,7 @@ interface BackupFile {
           <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 text-center">
             <div class="w-12 h-12 bg-brand-500 rounded-2xl flex items-center justify-center shadow-sm mx-auto mb-3">
               <svg viewBox="0 0 32 32" fill="none" class="w-7 h-7">
-                <circle cx="16" cy="16" r="11" fill="#ffffff"/>
+                <circle cx="16" cy="16" r="11" style="fill: rgb(var(--white))"/>
                 <path d="M17.3 7 L13.4 16 L16.6 16 L14.7 25 L19.8 14.7 L16.6 14.7 Z" style="fill: rgb(var(--brand-700))"/>
               </svg>
             </div>

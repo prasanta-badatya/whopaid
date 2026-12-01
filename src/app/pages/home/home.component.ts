@@ -18,7 +18,7 @@ import { ThemeToggleComponent } from '../../components/theme-toggle/theme-toggle
         <div class="max-w-6xl mx-auto px-4 sm:px-8 h-14 flex items-center gap-3">
           <div class="w-8 h-8 bg-brand-500 rounded-xl flex items-center justify-center shadow-sm">
             <svg viewBox="0 0 32 32" fill="none" class="w-5 h-5">
-              <circle cx="16" cy="16" r="11" fill="#ffffff"/>
+              <circle cx="16" cy="16" r="11" style="fill: rgb(var(--white))"/>
               <path d="M17.3 7 L13.4 16 L16.6 16 L14.7 25 L19.8 14.7 L16.6 14.7 Z" style="fill: rgb(var(--brand-700))"/>
             </svg>
           </div>
@@ -82,41 +82,41 @@ import { ThemeToggleComponent } from '../../components/theme-toggle/theme-toggle
                     <ellipse cx="285" cy="215" rx="185" ry="180" style="fill: rgb(var(--brand-50))"/>
                     <circle cx="145" cy="110" r="75" style="fill: rgb(var(--brand-100))" opacity="0.45"/>
                     <circle cx="400" cy="330" r="55" style="fill: rgb(var(--brand-200))" opacity="0.25"/>
-                    <rect x="10" y="158" width="118" height="56" rx="14" fill="white" filter="url(#xs)"/>
+                    <rect x="10" y="158" width="118" height="56" rx="14" style="fill: rgb(var(--white))" filter="url(#xs)"/>
                     <circle cx="34" cy="186" r="14" style="fill: rgb(var(--brand-50))"/>
                     <text x="34" y="191" text-anchor="middle" style="fill: rgb(var(--brand-500))" font-size="10" font-weight="700" font-family="Inter,sans-serif">AM</text>
-                    <text x="83" y="180" text-anchor="middle" fill="#6b7280" font-size="10" font-family="Inter,sans-serif">Amit</text>
+                    <text x="83" y="180" text-anchor="middle" style="fill: rgb(var(--gray-500))" font-size="10" font-family="Inter,sans-serif">Amit</text>
                     <text x="83" y="197" text-anchor="middle" style="fill: rgb(var(--brand-500))" font-size="13" font-weight="700" font-family="Inter,sans-serif">₹4,125</text>
                     <rect x="62" y="203" width="42" height="5" rx="2.5" style="fill: rgb(var(--brand-100))"/>
-                    <rect x="352" y="158" width="118" height="56" rx="14" fill="white" filter="url(#xs)"/>
+                    <rect x="352" y="158" width="118" height="56" rx="14" style="fill: rgb(var(--white))" filter="url(#xs)"/>
                     <circle cx="376" cy="186" r="14" style="fill: rgb(var(--brand-100))"/>
                     <text x="376" y="191" text-anchor="middle" style="fill: rgb(var(--brand-600))" font-size="10" font-weight="700" font-family="Inter,sans-serif">RJ</text>
-                    <text x="421" y="180" text-anchor="middle" fill="#6b7280" font-size="10" font-family="Inter,sans-serif">Rahul</text>
+                    <text x="421" y="180" text-anchor="middle" style="fill: rgb(var(--gray-500))" font-size="10" font-family="Inter,sans-serif">Rahul</text>
                     <text x="421" y="197" text-anchor="middle" style="fill: rgb(var(--brand-600))" font-size="13" font-weight="700" font-family="Inter,sans-serif">₹4,125</text>
                     <rect x="400" y="203" width="42" height="5" rx="2.5" style="fill: rgb(var(--brand-200))"/>
-                    <rect x="126" y="52" width="228" height="272" rx="20" fill="white" filter="url(#cs)"/>
+                    <rect x="126" y="52" width="228" height="272" rx="20" style="fill: rgb(var(--white))" filter="url(#cs)"/>
                     <rect x="126" y="52" width="228" height="64" rx="20" style="fill: rgb(var(--brand-500))"/>
                     <rect x="126" y="96" width="228" height="20" style="fill: rgb(var(--brand-500))"/>
-                    <text x="240" y="79" text-anchor="middle" fill="white" font-size="11" font-family="Inter,sans-serif" opacity="0.75">Room 5 · May 2026</text>
-                    <text x="240" y="101" text-anchor="middle" fill="white" font-size="15" font-weight="700" font-family="Inter,sans-serif">Expense Summary</text>
-                    <text x="150" y="142" fill="#9ca3af" font-size="11" font-family="Inter,sans-serif">🏠 Room Rent</text>
-                    <text x="336" y="142" text-anchor="end" fill="#374151" font-size="11" font-weight="600" font-family="Inter,sans-serif">₹12,000</text>
-                    <text x="150" y="166" fill="#9ca3af" font-size="11" font-family="Inter,sans-serif">🛒 Ration</text>
-                    <text x="336" y="166" text-anchor="end" fill="#374151" font-size="11" font-weight="600" font-family="Inter,sans-serif">₹3,000</text>
-                    <text x="150" y="190" fill="#9ca3af" font-size="11" font-family="Inter,sans-serif">🥦 Vegetable</text>
-                    <text x="336" y="190" text-anchor="end" fill="#374151" font-size="11" font-weight="600" font-family="Inter,sans-serif">₹1,500</text>
-                    <line x1="146" y1="208" x2="334" y2="208" stroke="#f1f5f9" stroke-width="1.5"/>
-                    <text x="150" y="232" fill="#374151" font-size="12" font-weight="600" font-family="Inter,sans-serif">Grand Total</text>
+                    <text x="240" y="79" text-anchor="middle" style="fill: rgb(var(--white))" font-size="11" font-family="Inter,sans-serif" opacity="0.75">Room 5 · May 2026</text>
+                    <text x="240" y="101" text-anchor="middle" style="fill: rgb(var(--white))" font-size="15" font-weight="700" font-family="Inter,sans-serif">Expense Summary</text>
+                    <text x="150" y="142" style="fill: rgb(var(--gray-400))" font-size="11" font-family="Inter,sans-serif">🏠 Room Rent</text>
+                    <text x="336" y="142" text-anchor="end" style="fill: rgb(var(--gray-700))" font-size="11" font-weight="600" font-family="Inter,sans-serif">₹12,000</text>
+                    <text x="150" y="166" style="fill: rgb(var(--gray-400))" font-size="11" font-family="Inter,sans-serif">🛒 Ration</text>
+                    <text x="336" y="166" text-anchor="end" style="fill: rgb(var(--gray-700))" font-size="11" font-weight="600" font-family="Inter,sans-serif">₹3,000</text>
+                    <text x="150" y="190" style="fill: rgb(var(--gray-400))" font-size="11" font-family="Inter,sans-serif">🥦 Vegetable</text>
+                    <text x="336" y="190" text-anchor="end" style="fill: rgb(var(--gray-700))" font-size="11" font-weight="600" font-family="Inter,sans-serif">₹1,500</text>
+                    <line x1="146" y1="208" x2="334" y2="208" style="stroke: rgb(var(--slate-100))" stroke-width="1.5"/>
+                    <text x="150" y="232" style="fill: rgb(var(--gray-700))" font-size="12" font-weight="600" font-family="Inter,sans-serif">Grand Total</text>
                     <text x="336" y="232" text-anchor="end" style="fill: rgb(var(--brand-500))" font-size="16" font-weight="700" font-family="Inter,sans-serif">₹16,500</text>
                     <rect x="148" y="248" width="184" height="56" rx="12" style="fill: rgb(var(--brand-50))"/>
                     <text x="240" y="268" text-anchor="middle" style="fill: rgb(var(--brand-500))" font-size="11" font-family="Inter,sans-serif">Split among 4 members</text>
                     <text x="240" y="289" text-anchor="middle" style="fill: rgb(var(--brand-600))" font-size="14" font-weight="700" font-family="Inter,sans-serif">₹4,125 each  ÷</text>
                     <rect x="356" y="60" width="72" height="26" rx="13" style="fill: rgb(var(--brand-500))"/>
-                    <text x="392" y="77" text-anchor="middle" fill="white" font-size="10" font-weight="600" font-family="Inter,sans-serif">🏠 Rent</text>
+                    <text x="392" y="77" text-anchor="middle" style="fill: rgb(var(--white))" font-size="10" font-weight="600" font-family="Inter,sans-serif">🏠 Rent</text>
                     <rect x="10" y="290" width="86" height="26" rx="13" style="fill: rgb(var(--brand-400))"/>
-                    <text x="53" y="307" text-anchor="middle" fill="white" font-size="10" font-weight="600" font-family="Inter,sans-serif">🛒 Ration</text>
+                    <text x="53" y="307" text-anchor="middle" style="fill: rgb(var(--white))" font-size="10" font-weight="600" font-family="Inter,sans-serif">🛒 Ration</text>
                     <rect x="360" y="340" width="96" height="26" rx="13" style="fill: rgb(var(--brand-600))"/>
-                    <text x="408" y="357" text-anchor="middle" fill="white" font-size="10" font-weight="600" font-family="Inter,sans-serif">🥦 Vegetable</text>
+                    <text x="408" y="357" text-anchor="middle" style="fill: rgb(var(--white))" font-size="10" font-weight="600" font-family="Inter,sans-serif">🥦 Vegetable</text>
                     <circle cx="80" cy="76" r="9" style="fill: rgb(var(--brand-400))" opacity="0.28"/>
                     <circle cx="430" cy="118" r="7" style="fill: rgb(var(--brand-500))" opacity="0.20"/>
                     <circle cx="52" cy="356" r="8" style="fill: rgb(var(--brand-400))" opacity="0.22"/>

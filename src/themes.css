@@ -30,6 +30,54 @@
 :root[data-palette="aizome"].dark :is(.text-amber-600, .text-amber-700),
 :root:not([data-palette]).dark :is(.text-amber-600, .text-amber-700) { color: #e0b862; }
 
+/* Kadak Chai: Brewed tea & haldi */
+:root[data-palette="kadak"] {
+  --brand-50: 247 238 232; --brand-100: 238 220 208; --brand-200: 221 187 165; --brand-300: 199 148 120; --brand-400: 168 108 78; --brand-500: 138 75 46; --brand-600: 110 56 32; --brand-700: 88 44 26; --brand-800: 67 33 20; --brand-900: 48 23 14;
+  --violet-50: 247 238 232; --violet-100: 238 220 208; --violet-200: 221 187 165; --violet-300: 199 148 120; --violet-400: 168 108 78; --violet-500: 138 75 46; --violet-600: 110 56 32; --violet-700: 88 44 26; --violet-800: 67 33 20; --violet-900: 48 23 14;
+  --gray-50: 247 243 239; --gray-100: 239 233 227; --gray-200: 226 217 208; --gray-300: 203 191 179; --gray-400: 133 120 108; --gray-500: 111 99 89; --gray-600: 87 76 68; --gray-700: 66 57 50; --gray-800: 46 39 34; --gray-900: 33 27 23;
+  --slate-50: 244 238 232; --slate-100: 237 229 221; --slate-200: 224 213 202; --slate-300: 201 187 173; --slate-400: 154 139 126; --slate-500: 111 99 89; --slate-600: 87 76 68; --slate-700: 66 57 50; --slate-800: 43 35 30; --slate-900: 28 22 18;
+  --emerald-50: 238 243 230; --emerald-100: 220 231 204; --emerald-200: 189 211 162; --emerald-300: 151 186 115; --emerald-400: 116 160 78; --emerald-500: 90 136 56; --emerald-600: 71 112 43; --emerald-700: 56 89 35; --emerald-800: 43 69 27; --emerald-900: 32 51 20;
+  --rose-50: 251 234 238; --rose-100: 246 210 218; --rose-200: 236 169 183; --rose-300: 222 122 144; --rose-400: 204 78 107; --rose-500: 179 42 76; --rose-600: 150 32 63; --rose-700: 122 26 51; --rose-800: 95 20 40; --rose-900: 71 15 30;
+  --amber-50: 253 245 220; --amber-100: 250 233 176; --amber-200: 245 214 119; --amber-300: 237 192 65; --amber-400: 223 169 30; --amber-500: 201 146 18; --amber-600: 148 106 10; --amber-700: 124 90 10; --amber-800: 94 68 8; --amber-900: 70 51 6;
+  --white: 255 252 248;
+  --font-sans: 'Mukta', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: 'Baloo 2', 'Mukta', system-ui, sans-serif;
+  --display-tracking: -0.01em;
+  --radius-lg: 0.625rem; --radius-xl: 0.875rem; --radius-2xl: 1.25rem; --radius-3xl: 1.75rem;
+  --d-bg: #17110d; --d-ink: #f1e8df; --d-surface: #221913; --d-gray-50: #1c1510; --d-gray-100: #2c211a; --d-t900: #f1e8df; --d-t800: #e3d8cc; --d-t700: #cfc2b5; --d-t600: #b9ab9d; --d-t500: #a09183; --d-t400: #85776a; --d-t300: #665a4f; --d-line-1: #2e231b; --d-line-2: #3b2e24; --d-brand-tint: #2e1f16; --d-brand-line: #5a3826; --d-amber-tint: #2e2408; --d-amber-line: #6b5212; --d-emerald-tint: #1a2412; --d-emerald-line: #3b5626; --d-rose-tint: #33121c; --d-rose-line: #6e2034; --d-violet-tint: #2e1f16; --d-scroll: #3b2e24; --d-scroll-hover: #4d3d30;
+}
+:root[data-palette="kadak"].dark {
+  --brand-50: 46 31 22; --brand-500: 160 96 63; --brand-600: 138 75 46; --violet-600: 138 75 46; --violet-700: 138 75 46;
+}
+:root[data-palette="kadak"].dark :is(.text-brand-400, .text-brand-500, .text-brand-600, .text-brand-700, .text-brand-800, .text-indigo-400, .text-indigo-500, .text-indigo-600, .text-indigo-700, .text-violet-700) { color: #e0b494; }
+:root[data-palette="kadak"].dark :is(.text-emerald-500, .text-emerald-600, .text-emerald-700) { color: #a9cf86; }
+:root[data-palette="kadak"].dark :is(.text-rose-400, .text-rose-500, .text-rose-600) { color: #f28da3; }
+:root[data-palette="kadak"].dark :is(.text-amber-600, .text-amber-700) { color: #f0c75a; }
+
+/* Saaf: Clear & colour-blind safe */
+:root[data-palette="saaf"] {
+  --brand-50: 242 242 242; --brand-100: 230 230 230; --brand-200: 204 204 204; --brand-300: 166 166 166; --brand-400: 92 92 92; --brand-500: 26 26 26; --brand-600: 17 17 17; --brand-700: 0 0 0; --brand-800: 0 0 0; --brand-900: 0 0 0;
+  --violet-50: 242 242 242; --violet-100: 230 230 230; --violet-200: 204 204 204; --violet-300: 166 166 166; --violet-400: 92 92 92; --violet-500: 26 26 26; --violet-600: 17 17 17; --violet-700: 0 0 0; --violet-800: 0 0 0; --violet-900: 0 0 0;
+  --gray-50: 247 247 247; --gray-100: 224 224 224; --gray-200: 189 189 189; --gray-300: 138 138 138; --gray-400: 94 94 94; --gray-500: 71 71 71; --gray-600: 54 54 54; --gray-700: 38 38 38; --gray-800: 23 23 23; --gray-900: 0 0 0;
+  --slate-50: 245 245 245; --slate-100: 235 235 235; --slate-200: 214 214 214; --slate-300: 173 173 173; --slate-400: 107 107 107; --slate-500: 71 71 71; --slate-600: 54 54 54; --slate-700: 38 38 38; --slate-800: 23 23 23; --slate-900: 0 0 0;
+  --emerald-50: 232 241 250; --emerald-100: 207 226 244; --emerald-200: 163 200 234; --emerald-300: 110 169 220; --emerald-400: 61 139 205; --emerald-500: 20 113 189; --emerald-600: 10 94 163; --emerald-700: 8 76 133; --emerald-800: 6 59 104; --emerald-900: 4 42 74;
+  --rose-50: 253 238 229; --rose-100: 250 217 198; --rose-200: 244 178 142; --rose-300: 236 138 86; --rose-400: 223 106 43; --rose-500: 163 68 15; --rose-600: 140 58 12; --rose-700: 116 48 10; --rose-800: 90 37 7; --rose-900: 66 27 5;
+  --amber-50: 240 240 240; --amber-100: 227 227 227; --amber-200: 207 207 207; --amber-300: 176 176 176; --amber-400: 242 220 46; --amber-500: 224 200 22; --amber-600: 74 74 74; --amber-700: 51 51 51; --amber-800: 38 38 38; --amber-900: 26 26 26;
+  --white: 255 255 255;
+  --font-sans: 'Atkinson Hyperlegible', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --display-tracking: normal;
+  --radius-lg: 0.5rem; --radius-xl: 0.625rem; --radius-2xl: 0.75rem; --radius-3xl: 1rem;
+  --d-bg: #000000; --d-ink: #ffffff; --d-surface: #141414; --d-gray-50: #0a0a0a; --d-gray-100: #222222; --d-t900: #ffffff; --d-t800: #f0f0f0; --d-t700: #e0e0e0; --d-t600: #d0d0d0; --d-t500: #bdbdbd; --d-t400: #a8a8a8; --d-t300: #8a8a8a; --d-line-1: #2e2e2e; --d-line-2: #454545; --d-brand-tint: #222222; --d-brand-line: #555555; --d-amber-tint: #262626; --d-amber-line: #4a4a4a; --d-emerald-tint: #0b2236; --d-emerald-line: #1f4f7a; --d-rose-tint: #2e1606; --d-rose-line: #7a3a12; --d-violet-tint: #222222; --d-scroll: #454545; --d-scroll-hover: #5c5c5c;
+}
+:root[data-palette="saaf"].dark {
+  --brand-50: 34 34 34; --brand-100: 51 51 51; --brand-200: 74 74 74; --brand-500: 240 240 240; --brand-600: 230 230 230; --brand-700: 212 212 212; --violet-600: 230 230 230; --violet-700: 212 212 212; --emerald-500: 124 192 255; --emerald-600: 108 180 245; --emerald-700: 90 166 236; --rose-500: 255 163 107; --rose-600: 255 144 80; --gray-400: 168 168 168; --gray-500: 189 189 189; --gray-700: 224 224 224; --gray-900: 240 240 240; --white: 0 0 0;
+}
+:root[data-palette="saaf"].dark :is(.text-brand-400, .text-brand-500, .text-brand-600, .text-brand-700, .text-brand-800, .text-indigo-400, .text-indigo-500, .text-indigo-600, .text-indigo-700, .text-violet-700) { color: #ffffff; }
+:root[data-palette="saaf"].dark :is(.text-emerald-500, .text-emerald-600, .text-emerald-700) { color: #7cc0ff; }
+:root[data-palette="saaf"].dark :is(.text-rose-400, .text-rose-500, .text-rose-600) { color: #ffa36b; }
+:root[data-palette="saaf"].dark :is(.text-amber-600, .text-amber-700) { color: #d6d6d6; }
+
 /* Classic: The original indigo */
 :root[data-palette="classic"] {
   --brand-50: 238 242 255; --brand-100: 224 231 255; --brand-200: 199 210 254; --brand-300: 165 180 252; --brand-400: 129 140 248; --brand-500: 99 102 241; --brand-600: 79 70 229; --brand-700: 67 56 202; --brand-800: 55 48 163; --brand-900: 49 46 129;
