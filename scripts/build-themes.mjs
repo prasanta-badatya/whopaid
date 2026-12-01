@@ -49,6 +49,7 @@ function validate(t) {
       if (!SHADES.includes(Number(shade)) || !isHex(v)) fail(t, `dark.scales.${s}.${shade} must be a shade 50–900 with a #rrggbb colour`);
     }
   }
+  if (t.dark?.white !== undefined && !isHex(t.dark.white)) fail(t, 'dark.white must be a #rrggbb colour');
   for (const [k, v] of Object.entries(t.dark?.text ?? {})) {
     if (!TEXT_LIFTS[k] || !isHex(v)) fail(t, `dark.text.${k} must be one of ${Object.keys(TEXT_LIFTS).join(', ')} with a #rrggbb colour`);
   }
@@ -80,9 +81,10 @@ const css = themes.map(t => {
   vars.push('  ' + Object.entries(SURFACES).map(([k, name]) => `--d-${name}: ${t.dark.surfaces[k]};`).join(' '));
 
   let block = `/* ${t.name}: ${t.hint} */\n${selector(t)} {\n${vars.join('\n')}\n}\n`;
-  const darkScales = Object.entries(t.dark.scales ?? {})
+  const darkVars = Object.entries(t.dark.scales ?? {})
     .flatMap(([s, shades]) => Object.entries(shades).map(([shade, v]) => `--${s}-${shade}: ${channels(v)};`));
-  if (darkScales.length) block += `${selector(t, '.dark')} {\n  ${darkScales.join(' ')}\n}\n`;
+  if (t.dark.white) darkVars.push(`--white: ${channels(t.dark.white)};`);
+  if (darkVars.length) block += `${selector(t, '.dark')} {\n  ${darkVars.join(' ')}\n}\n`;
   for (const [k, colour] of Object.entries(t.dark.text ?? {})) {
     const classes = TEXT_LIFTS[k].map(c => `.text-${c}`).join(', ');
     block += `:root[data-palette="${t.id}"].dark :is(${classes})${t.id === DEFAULT_THEME

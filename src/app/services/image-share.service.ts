@@ -7,9 +7,16 @@ declare global {
   }
 }
 
-/** Active palette colour from the CSS variables in styles.css, or the Classic value. */
+/**
+ * Active theme's light-mode colour (CSS variable from src/themes.css), or the Classic value.
+ * The shared image is always light, so dark-mode overrides are skipped by reading without .dark.
+ */
 function paletteColour(name: string, fallback: string): string {
-  const rgb = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  const root = document.documentElement;
+  const dark = root.classList.contains('dark');
+  if (dark) root.classList.remove('dark');
+  const rgb = getComputedStyle(root).getPropertyValue(name).trim();
+  if (dark) root.classList.add('dark');
   return rgb ? `rgb(${rgb.split(/\s+/).join(',')})` : fallback;
 }
 

@@ -9,9 +9,13 @@ declare global {
 
 const INK   = '#111827';   // QR dark modules (gray-900)
 const PAPER = '#ffffff';
-/** Active palette's brand-600 (CSS variable in styles.css), or the Classic indigo. */
+/** Active theme's light-mode brand-600 (src/themes.css), or the Classic indigo. The QR card is always light. */
 function brandColour(): string {
-  const rgb = getComputedStyle(document.documentElement).getPropertyValue('--brand-600').trim();
+  const root = document.documentElement;
+  const dark = root.classList.contains('dark');
+  if (dark) root.classList.remove('dark');
+  const rgb = getComputedStyle(root).getPropertyValue('--brand-600').trim();
+  if (dark) root.classList.add('dark');
   return rgb ? `rgb(${rgb.split(/\s+/).join(',')})` : '#4f46e5';
 }
 const GRAY  = '#6b7280';
