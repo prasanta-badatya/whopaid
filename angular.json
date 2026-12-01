@@ -48,6 +48,7 @@
               "src/splitwise-alternative"
             ],
             "styles": [
+              "src/themes.css",
               "src/styles.css"
             ],
             "scripts": []
@@ -113,6 +114,7 @@
               "src/assets"
             ],
             "styles": [
+              "src/themes.css",
               "src/styles.css"
             ],
             "scripts": []

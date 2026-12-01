@@ -9,7 +9,11 @@ declare global {
 
 const INK   = '#111827';   // QR dark modules (gray-900)
 const PAPER = '#ffffff';
-const BRAND = '#4f46e5';   // indigo-600
+/** Active palette's brand-600 (CSS variable in styles.css), or the Classic indigo. */
+function brandColour(): string {
+  const rgb = getComputedStyle(document.documentElement).getPropertyValue('--brand-600').trim();
+  return rgb ? `rgb(${rgb.split(/\s+/).join(',')})` : '#4f46e5';
+}
 const GRAY  = '#6b7280';
 
 /**
@@ -99,7 +103,7 @@ export class QrService {
 
     // header
     ctx.textAlign = 'center';
-    ctx.fillStyle = BRAND;
+    ctx.fillStyle = brandColour();
     ctx.font = '700 30px Inter, system-ui, sans-serif';
     ctx.fillText('Scan to pay', W / 2, 64);
 
@@ -107,7 +111,7 @@ export class QrService {
     ctx.font = '600 24px Inter, system-ui, sans-serif';
     ctx.fillText(opts.payeeName || 'Payee', W / 2, 104);
 
-    ctx.fillStyle = BRAND;
+    ctx.fillStyle = brandColour();
     ctx.font = '700 40px Inter, system-ui, sans-serif';
     ctx.fillText(opts.amountLabel, W / 2, 156);
 
@@ -121,7 +125,7 @@ export class QrService {
     ctx.fillStyle = GRAY;
     ctx.font = '500 18px Inter, system-ui, sans-serif';
     ctx.fillText('Any UPI app · GPay · PhonePe · Paytm', W / 2, qy + QR_SIZE + 48);
-    ctx.fillStyle = BRAND;
+    ctx.fillStyle = brandColour();
     ctx.font = '600 18px Inter, system-ui, sans-serif';
     ctx.fillText('WhoPaid', W / 2, qy + QR_SIZE + 80);
 
