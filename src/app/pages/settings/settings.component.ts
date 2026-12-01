@@ -100,6 +100,27 @@ interface BackupFile {
               </div>
               <app-theme-toggle></app-theme-toggle>
             </div>
+
+            <div class="border-t border-gray-100 px-4 py-4">
+              <p class="font-semibold text-gray-900 text-sm">Colour theme</p>
+              <p class="text-xs text-gray-400 mt-0.5 mb-3">Changes colours and fonts across the app</p>
+              <div class="grid grid-cols-2 gap-3">
+                <button *ngFor="let p of theme.themes" type="button" (click)="theme.setPalette(p.id)"
+                  [attr.aria-pressed]="theme.palette() === p.id"
+                  class="text-left rounded-xl border-2 p-3 transition-colors"
+                  [ngClass]="theme.palette() === p.id ? 'border-brand-500 bg-brand-50' : 'border-gray-100 hover:border-gray-200'">
+                  <div class="flex gap-1 mb-2">
+                    <span *ngFor="let c of p.swatches" class="w-5 h-5 rounded-full ring-1 ring-black/10"
+                      [style.background]="c"></span>
+                  </div>
+                  <p class="font-semibold text-gray-900 text-sm flex items-center gap-1">
+                    {{ p.name }}
+                    <app-icon *ngIf="theme.palette() === p.id" name="check" class="w-4 h-4 text-brand-600"></app-icon>
+                  </p>
+                  <p class="text-xs text-gray-400 mt-0.5">{{ p.hint }}{{ p.id === theme.defaultTheme ? ' · default' : '' }}</p>
+                </button>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -144,7 +165,7 @@ interface BackupFile {
             <div class="w-12 h-12 bg-brand-500 rounded-2xl flex items-center justify-center shadow-sm mx-auto mb-3">
               <svg viewBox="0 0 32 32" fill="none" class="w-7 h-7">
                 <circle cx="16" cy="16" r="11" fill="#ffffff"/>
-                <path d="M17.3 7 L13.4 16 L16.6 16 L14.7 25 L19.8 14.7 L16.6 14.7 Z" fill="#4338ca"/>
+                <path d="M17.3 7 L13.4 16 L16.6 16 L14.7 25 L19.8 14.7 L16.6 14.7 Z" style="fill: rgb(var(--brand-700))"/>
               </svg>
             </div>
             <p class="font-bold text-gray-900">WhoPaid</p>

@@ -3,7 +3,10 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "themes": "node scripts/build-themes.mjs",
+    "prestart": "npm run themes",
     "start": "ng serve",
+    "prebuild": "npm run themes",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",

@@ -2,16 +2,25 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── Colour themes ───
+   Each theme lives in themes/<id>.mjs; scripts/build-themes.mjs turns them into
+   src/themes.css (loaded before this file). Tailwind's colour, font and radius
+   utilities read those variables, and the rules below only ever use variables,
+   so nothing here needs to change when a theme is added. */
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 
 body {
-  background-color: #f8fafc;
-  font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  background-color: rgb(var(--slate-50));
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #111827;
+  color: rgb(var(--gray-900));
 }
+
+/* Page titles use the theme's display face (the same as body text unless a theme sets one) */
+h1 { font-family: var(--font-display); letter-spacing: var(--display-tracking); }
 
 /* Smooth colour morph across the whole app, only during a theme switch */
 .theme-transition,
@@ -24,46 +33,47 @@ body {
 
 /* ─── Dark mode (semantic remap of common utilities) ───
    Retrofit: override the most-used light utilities under .dark.
-   Specificity (.dark .x = two classes) beats single-class utilities. */
-.dark body { background-color: #0f172a; color: #f1f5f9; }
+   Specificity (.dark .x = two classes) beats single-class utilities.
+   Colours come from the active theme's --d-* variables. */
+.dark body { background-color: var(--d-bg); color: var(--d-ink); }
 
-.dark .bg-white      { background-color: #1f2937 !important; }
-.dark .bg-slate-50   { background-color: #0f172a !important; }
-.dark .bg-gray-50    { background-color: #111827 !important; }
-.dark .bg-gray-100   { background-color: #273244 !important; }
+.dark .bg-white      { background-color: var(--d-surface) !important; }
+.dark .bg-slate-50   { background-color: var(--d-bg) !important; }
+.dark .bg-gray-50    { background-color: var(--d-gray-50) !important; }
+.dark .bg-gray-100   { background-color: var(--d-gray-100) !important; }
 
-.dark .text-gray-900 { color: #f1f5f9 !important; }
-.dark .text-gray-800 { color: #e5e7eb !important; }
-.dark .text-gray-700 { color: #d1d5db !important; }
-.dark .text-gray-600 { color: #cbd5e1 !important; }
-.dark .text-gray-500 { color: #94a3b8 !important; }
-.dark .text-gray-400 { color: #7c8aa0 !important; }
-.dark .text-gray-300 { color: #64748b !important; }
+.dark .text-gray-900 { color: var(--d-t900) !important; }
+.dark .text-gray-800 { color: var(--d-t800) !important; }
+.dark .text-gray-700 { color: var(--d-t700) !important; }
+.dark .text-gray-600 { color: var(--d-t600) !important; }
+.dark .text-gray-500 { color: var(--d-t500) !important; }
+.dark .text-gray-400 { color: var(--d-t400) !important; }
+.dark .text-gray-300 { color: var(--d-t300) !important; }
 
 .dark .border-gray-50,
-.dark .border-gray-100 { border-color: #273244 !important; }
-.dark .border-gray-200 { border-color: #334155 !important; }
+.dark .border-gray-100 { border-color: var(--d-line-1) !important; }
+.dark .border-gray-200 { border-color: var(--d-line-2) !important; }
 
 /* Light colour-tint surfaces → dark tints */
-.dark .bg-brand-50   { background-color: #1e1b4b !important; }
-.dark .bg-indigo-50  { background-color: #1e1b4b !important; }
-.dark .bg-amber-50   { background-color: #3b2a06 !important; }
-.dark .bg-emerald-50 { background-color: #05312a !important; }
+.dark .bg-brand-50   { background-color: var(--d-brand-tint) !important; }
+.dark .bg-indigo-50  { background-color: var(--d-brand-tint) !important; }
+.dark .bg-amber-50   { background-color: var(--d-amber-tint) !important; }
+.dark .bg-emerald-50 { background-color: var(--d-emerald-tint) !important; }
 .dark .bg-rose-50,
-.dark .bg-red-50     { background-color: #3b0d18 !important; }
-.dark .bg-violet-50  { background-color: #2a1a52 !important; }
+.dark .bg-red-50     { background-color: var(--d-rose-tint) !important; }
+.dark .bg-violet-50  { background-color: var(--d-violet-tint) !important; }
 
-.dark .border-brand-100, .dark .border-brand-200   { border-color: #3730a3 !important; }
-.dark .border-indigo-100, .dark .border-indigo-200 { border-color: #3730a3 !important; }
-.dark .border-amber-100, .dark .border-amber-200   { border-color: #78510a !important; }
-.dark .border-emerald-100, .dark .border-emerald-200 { border-color: #065f46 !important; }
-.dark .border-rose-100 { border-color: #7f1d2e !important; }
+.dark .border-brand-100, .dark .border-brand-200   { border-color: var(--d-brand-line) !important; }
+.dark .border-indigo-100, .dark .border-indigo-200 { border-color: var(--d-brand-line) !important; }
+.dark .border-amber-100, .dark .border-amber-200   { border-color: var(--d-amber-line) !important; }
+.dark .border-emerald-100, .dark .border-emerald-200 { border-color: var(--d-emerald-line) !important; }
+.dark .border-rose-100 { border-color: var(--d-rose-line) !important; }
 
 /* Home hero uses a from-white gradient that the utility remaps above can't reach —
    flatten just that element (targets both classes → only the hero) */
 .dark .bg-gradient-to-br.from-white {
   background-image: none !important;
-  background-color: #0f172a !important;
+  background-color: var(--d-bg) !important;
 }
 
 /* Form controls in dark mode — make typed text + fields visible */
@@ -72,25 +82,25 @@ body {
 .dark input:not([type=checkbox]):not([type=radio]):not([type=range]),
 .dark textarea,
 .dark select {
-  background-color: #0f172a;
-  color: #f1f5f9 !important;
-  border-color: #334155;
+  background-color: var(--d-bg);
+  color: var(--d-ink) !important;
+  border-color: var(--d-line-2);
 }
 .dark input::placeholder,
-.dark textarea::placeholder { color: #64748b !important; }
+.dark textarea::placeholder { color: var(--d-t300) !important; }
 
-.dark ::-webkit-scrollbar-thumb { background: #334155; }
-.dark ::-webkit-scrollbar-thumb:hover { background: #475569; }
+.dark ::-webkit-scrollbar-thumb { background: var(--d-scroll); }
+.dark ::-webkit-scrollbar-thumb:hover { background: var(--d-scroll-hover); }
 
 input[type=number]  { -moz-appearance: textfield; }
 input[type=number]::-webkit-outer-spin-button,
 input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; }
-input[type=checkbox] { accent-color: #6366f1; }
+input[type=checkbox] { accent-color: rgb(var(--brand-500)); }
 
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+::-webkit-scrollbar-thumb { background: rgb(var(--slate-200)); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--slate-300)); }
 
 /* ─── Animations ─── */
 @keyframes fadeInUp {

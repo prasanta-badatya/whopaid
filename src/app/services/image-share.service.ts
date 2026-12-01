@@ -7,12 +7,18 @@ declare global {
   }
 }
 
+/** Active palette colour from the CSS variables in styles.css, or the Classic value. */
+function paletteColour(name: string, fallback: string): string {
+  const rgb = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return rgb ? `rgb(${rgb.split(/\s+/).join(',')})` : fallback;
+}
+
 const C = {
-  BRAND_700: '#4338ca',
-  BRAND_600: '#4f46e5',
-  BRAND_500: '#6366f1',
-  BRAND_100: '#e0e7ff',
-  BRAND_50:  '#eef2ff',
+  get BRAND_700() { return paletteColour('--brand-700', '#4338ca'); },
+  get BRAND_600() { return paletteColour('--brand-600', '#4f46e5'); },
+  get BRAND_500() { return paletteColour('--brand-500', '#6366f1'); },
+  get BRAND_100() { return paletteColour('--brand-100', '#e0e7ff'); },
+  get BRAND_50()  { return paletteColour('--brand-50',  '#eef2ff'); },
   BRAND_25:  '#f5f7ff',   // ultra-light tint for zebra rows
   SUCCESS:   '#10b981',
   SUCCESS_700: '#047857',

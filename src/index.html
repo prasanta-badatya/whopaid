@@ -32,7 +32,7 @@
 
   <!-- PWA -->
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#6366f1">
+  <meta name="theme-color" content="#1e3456">
 
   <!-- iOS PWA -->
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -146,7 +146,15 @@
 
   <!-- Apply saved theme before render to avoid a flash -->
   <script>
-    try { if (localStorage.getItem('sk_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+    try {
+      var root = document.documentElement;
+      if (localStorage.getItem('sk_theme') === 'dark') root.classList.add('dark');
+      // Saved colour theme (see ThemeService); with none, the default theme's CSS applies
+      var palette = localStorage.getItem('sk_palette');
+      var bar = localStorage.getItem('sk_palette_bar');
+      if (palette) root.setAttribute('data-palette', palette);
+      if (bar) document.querySelector('meta[name="theme-color"]').setAttribute('content', bar);
+    } catch (e) {}
   </script>
 
   <!-- GitHub Pages SPA: restore path encoded by 404.html -->
