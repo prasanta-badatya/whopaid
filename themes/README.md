@@ -26,8 +26,11 @@ To change the default theme, set `DEFAULT_THEME` in `index.mjs`, and update the
 | `dark.surfaces` | Dark-mode backgrounds, text greys, borders and tints |
 | `dark.scales` | Optional: scale shades that change in dark mode, e.g. `{ brand: { 500: '#3e5e94' } }` |
 | `dark.text` | Optional: lighter text colours for dark mode (`brand`, `gets`, `owes`, `pending`) |
+| `dark.white` | Optional: what Tailwind `white` means in dark mode. Text on buttons and coloured headers uses it, so a theme with light buttons at night sets it dark (see `saaf.mjs`). Cards are unaffected |
 
-Keep `emerald`, `rose` and `amber` recognisably green, red and amber: they tell people who owes whom.
+Keep the three status scales (`emerald` = gets back, `rose` = owes, `amber` = pending) clearly different
+from each other and from `brand`: they tell people who owes whom. Most themes use green, red and amber;
+`saaf.mjs` uses blue, orange and grey so they stay distinct for colour-blind people.
 
 ## Generated files (do not edit)
 

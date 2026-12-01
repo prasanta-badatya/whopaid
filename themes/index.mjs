@@ -4,7 +4,8 @@
 import aizome from './aizome.mjs';
 import classic from './classic.mjs';
 import kadak from './kadak.mjs';
+import saaf from './saaf.mjs';
 
 export const DEFAULT_THEME = 'aizome';
 
-export default [aizome, kadak, classic];
+export default [aizome, kadak, saaf, classic];
